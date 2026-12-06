@@ -22,6 +22,7 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: { input: { home: path.resolve(import.meta.dirname, 'index.html'), carta: path.resolve(import.meta.dirname, 'carta/index.html') } },
   },
   server: {
     port,
