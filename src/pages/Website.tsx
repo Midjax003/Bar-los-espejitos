@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { MENU_ITEMS } from './menuData';
+const CARTA_URL = import.meta.env.BASE_URL + 'carta/';
 import {
   Menu,
   X,
@@ -36,49 +38,6 @@ const IMAGES = {
   drinks3: "/images/drinks3.png"
 };
 
-const MENU_CATEGORIES = [
-  "Bocadillos",
-  "Hamburguesas",
-  "Croissants",
-  "Arepas",
-  "Cachapas",
-  "Bebidas"
-];
-
-const MENU_ITEMS = {
-  "Bocadillos": [
-    { name: "Bocadillo Obrero", price: "1€", desc: "El clásico relleno para empezar el día con fuerza", featured: true },
-    { name: "Bocadillo Mixto", price: "2.50€", desc: "Jamón cocido y queso fundido en pan crujiente" },
-    { name: "Bocadillo Especial", price: "3.50€", desc: "Con todo lo bueno de la casa" }
-  ],
-  "Hamburguesas": [
-    { name: "Hamburguesa Clásica", price: "4€", desc: "Carne de vacuno, lechuga, tomate y nuestra salsa" },
-    { name: "Hamburguesa Doble", price: "6€", desc: "Doble ración de carne y queso fundido" },
-    { name: "Hamburguesa Especial", price: "7€", desc: "Coronada con huevo frito y bacon crujiente" }
-  ],
-  "Croissants": [
-    { name: "Croissant Jamón y Queso", price: "2.50€", desc: "Caliente y fundido" },
-    { name: "Croissant Mixto", price: "3€", desc: "Acompañado con mantequilla" }
-  ],
-  "Arepas": [
-    { name: "Arepa de Pollo", price: "4€", desc: "Pollo mechado jugoso" },
-    { name: "Arepa de Carne", price: "4.50€", desc: "Carne mechada al estilo tradicional" },
-    { name: "Arepa Mixta", price: "5€", desc: "La combinación perfecta" }
-  ],
-  "Cachapas": [
-    { name: "Cachapa de Queso", price: "4€", desc: "Maíz dulce con abundante queso telita" },
-    { name: "Cachapa de Pernil", price: "5€", desc: "Con pernil asado y jugoso" }
-  ],
-  "Bebidas": [
-    { name: "Café solo", price: "1€", desc: "Expreso intenso" },
-    { name: "Café con leche", price: "1.20€", desc: "Suave y espumoso" },
-    { name: "Zumo naranja", price: "2€", desc: "Recién exprimido" },
-    { name: "Cerveza", price: "2€", desc: "Caña bien fría" },
-    { name: "Vino", price: "2€", desc: "Copa de la casa" },
-    { name: "Refresco", price: "1.50€", desc: "Variedad de sabores" }
-  ]
-};
-
 const REVIEWS = [
   { name: "Kanelo Ojeda Ojeda", badge: "Local Guide · 532 reseñas", stars: 5, text: "Cada que subo del sur al norte este es mi lugar para comer. Maravilloso, la verdad, los menús están muy ricos. Hoy tocó una sopa de calabaza con un choco a la plancha con papas guisadas y mojo verde de infarto." },
   { name: "Gustavo Castillo", badge: "Local Guide · 545 reseñas", stars: 5, text: "Muy buen lugar para tomarse algo con amigos, desayunar, comerse algo. Siempre voy por la tarde-noche, los chicos que atienden son una pasada." },
@@ -91,9 +50,7 @@ const REVIEWS = [
 
 export function Website() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState(MENU_CATEGORIES[0]);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
-  const [cartaOpen, setCartaOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -153,13 +110,13 @@ export function Website() {
                   {link.name}
                 </button>
               ))}
-              <button
-                onClick={() => setCartaOpen(true)}
+              <a
+                href={CARTA_URL}
                 className="inline-flex items-center px-4 py-2 bg-[#708238] text-white text-sm font-medium rounded-full hover:bg-[#5C6B2E] transition-colors"
               >
                 <BookOpen className="mr-1.5 h-4 w-4" />
                 Ver Carta
-              </button>
+              </a>
             </div>
 
             <div className="md:hidden flex items-center">
@@ -185,13 +142,13 @@ export function Website() {
                   {link.name}
                 </button>
               ))}
-              <button
-                onClick={() => { setCartaOpen(true); setIsMenuOpen(false); }}
+              <a
+                href={CARTA_URL}
                 className="flex items-center w-full px-3 py-3 text-base font-medium text-white bg-[#708238] rounded-md"
               >
                 <BookOpen className="mr-2 h-5 w-5" />
                 Ver Carta Completa
-              </button>
+              </a>
             </div>
           </div>
         )}
@@ -221,12 +178,12 @@ export function Website() {
               <Phone className="mr-2 h-5 w-5" />
               Llamar para reservar
             </a>
-            <button
-              onClick={() => scrollTo('menu')}
+            <a
+              href={CARTA_URL}
               className="inline-flex items-center justify-center px-8 py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 text-lg font-medium rounded-full hover:bg-white/20 transition-all"
             >
               Ver carta
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -325,7 +282,7 @@ export function Website() {
           <div className="text-center mb-12 animate-on-scroll opacity-0 translate-y-8 transition-all duration-1000">
             <h2 className="text-4xl font-serif font-bold text-[#2C2A26] mb-4">Nuestra Carta</h2>
             <div className="w-20 h-1 bg-[#708238] mx-auto mb-8"></div>
-            <p className="text-[#5C5A56] text-lg">Sabor auténtico, precios justos.</p>
+            <p className="text-[#5C5A56] text-lg">Una selección de nuestros favoritos. Descubre todos los platos y bebidas en la carta completa.</p>
           </div>
 
           {/* Featured Item */}
@@ -348,26 +305,9 @@ export function Website() {
             </div>
           </div>
 
-          {/* Menu Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mb-12 animate-on-scroll opacity-0 translate-y-8 transition-all duration-1000 delay-200">
-            {MENU_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveTab(cat)}
-                className={`px-6 py-3 rounded-full text-sm font-medium transition-all ${
-                  activeTab === cat
-                    ? 'bg-[#2C2A26] text-white shadow-md'
-                    : 'bg-[#F4F1EA] text-[#5C5A56] hover:bg-[#E8E4D9]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
           {/* Menu Items */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 animate-on-scroll opacity-0 translate-y-8 transition-all duration-1000 delay-300">
-            {MENU_ITEMS[activeTab as keyof typeof MENU_ITEMS].map((item, idx) => (
+            {['Hamburguesas', 'Croissants', 'Arepas', 'Bebidas'].map(cat => MENU_ITEMS[cat][0]).map((item, idx) => (
               <div key={idx} className="border-b border-[#E8E4D9] pb-4 group">
                 <div className="flex justify-between items-baseline mb-2">
                   <h4 className="text-xl font-bold text-[#2C2A26] group-hover:text-[#708238] transition-colors flex items-center">
@@ -382,13 +322,13 @@ export function Website() {
           </div>
 
           <div className="mt-16 text-center animate-on-scroll opacity-0 translate-y-8 transition-all duration-1000 delay-400">
-            <button
-              onClick={() => setCartaOpen(true)}
+            <a
+              href={CARTA_URL}
               className="inline-flex items-center px-8 py-4 bg-[#708238] text-white font-bold rounded-full hover:bg-[#5C6B2E] transition-colors shadow-md hover:shadow-lg"
             >
               <BookOpen className="mr-2 h-5 w-5" />
               Ver carta completa
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -565,70 +505,6 @@ export function Website() {
           </div>
         </div>
       </section>
-
-      {/* Carta Completa Modal */}
-      {cartaOpen && (
-        <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FDFBF7] rounded-3xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="bg-[#2C2A26] text-white px-8 py-6 flex items-center justify-between shrink-0">
-              <div>
-                <h2 className="text-3xl font-serif font-bold">Nuestra Carta</h2>
-                <p className="text-white/60 text-sm mt-1">Bar Cafetería Los Espejitos · La Laguna</p>
-              </div>
-              <button
-                onClick={() => setCartaOpen(false)}
-                className="text-white/60 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors"
-              >
-                <X size={28} />
-              </button>
-            </div>
-
-            <div className="bg-[#708238] text-white px-8 py-4 flex items-center justify-between shrink-0">
-              <div className="flex items-center">
-                <Star className="w-5 h-5 fill-white mr-2" />
-                <span className="font-bold text-lg">Bocadillo Obrero</span>
-                <span className="ml-3 text-white/80 text-sm">— El clásico de la casa, relleno abundante</span>
-              </div>
-              <span className="text-2xl font-bold">1€</span>
-            </div>
-
-            <div className="overflow-y-auto flex-1 p-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                {MENU_CATEGORIES.map((cat) => (
-                  <div key={cat}>
-                    <h3 className="text-xl font-serif font-bold text-[#2C2A26] border-b-2 border-[#708238] pb-2 mb-5">{cat}</h3>
-                    <div className="space-y-4">
-                      {MENU_ITEMS[cat as keyof typeof MENU_ITEMS].map((item, i) => (
-                        <div key={i} className="flex justify-between items-start group">
-                          <div className="flex-1 pr-4">
-                            <p className="font-semibold text-[#2C2A26] group-hover:text-[#708238] transition-colors">
-                              {item.name}
-                              {item.featured && <Star className="inline w-3.5 h-3.5 ml-1 text-[#708238] fill-[#708238]" />}
-                            </p>
-                            <p className="text-sm text-[#5C5A56]">{item.desc}</p>
-                          </div>
-                          <span className="font-bold text-[#708238] bg-[#F4F1EA] px-3 py-1 rounded-md text-sm whitespace-nowrap">{item.price}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="border-t border-[#E8E4D9] px-8 py-5 bg-white flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
-              <p className="text-sm text-[#5C5A56]">Precios sujetos a cambios estacionales. Pregunta por el menú del día.</p>
-              <a
-                href="tel:922821200"
-                className="inline-flex items-center px-6 py-3 bg-[#708238] text-white font-bold rounded-full hover:bg-[#5C6B2E] transition-colors"
-              >
-                <Phone className="mr-2 h-4 w-4" />
-                Llamar para reservar
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Footer */}
       <footer className="bg-[#1A1917] text-white/60 py-12 border-t border-white/10">
